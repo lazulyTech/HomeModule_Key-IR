@@ -1,0 +1,4 @@
+#pragma once
+#include <Arduino.h>
+
+uint8_t hostAddr[6] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00}; // M5Stack
