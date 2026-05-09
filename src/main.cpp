@@ -1,18 +1,18 @@
-#include <Arduino.h>
-#include <EspNow.h>
 #include "EspNow_setup.hpp"
 #include "private.hpp"
+#include <Arduino.h>
 #include <ESP32Servo.h>
+#include <EspNow.h>
 
 #define PIN_SERVO D1
 #define PIN_FET D4
 #define LED_B D2
 #define LED_R D3
 
-#define SERVO_NEWTRAL 85
-#define SERVO_ANG 37
+#define SERVO_NEWTRAL 90
+#define SERVO_ANG 45
 
-EspNow* espNow;
+EspNow *espNow;
 Servo swServo;
 void switch_on();
 void switch_off();
@@ -37,9 +37,7 @@ void setup() {
   delay(1000);
 }
 
-void loop() {
-  
-}
+void loop() {}
 
 void switch_on() {
   digitalWrite(PIN_FET, HIGH);
@@ -75,8 +73,8 @@ void switch_off() {
   digitalWrite(PIN_FET, LOW);
 }
 
-void OnDataSent(const uint8_t* macAddr, esp_now_send_status_t status){}
-void OnDataRecv(const uint8_t* macAddr, const uint8_t* data, int len){
+void OnDataSent(const uint8_t *macAddr, esp_now_send_status_t status) {}
+void OnDataRecv(const uint8_t *macAddr, const uint8_t *data, int len) {
   dataStruct buf;
   memcpy(&buf, data, sizeof(buf));
 
@@ -88,6 +86,6 @@ void OnDataRecv(const uint8_t* macAddr, const uint8_t* data, int len){
   if (buf.state == true) {
     switch_on();
   }
-  
+
   digitalWrite(LED_B, LOW);
 }
